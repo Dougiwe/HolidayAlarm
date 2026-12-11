@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +20,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew testDebugUnitTest assembleRelease
+          cp app/build/outputs/apk/release/*.apk HolidayAlarm.apk
       - uses: actions/upload-artifact@v4
         with:
           name: HolidayAlarm-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: HolidayAlarm.apk
+      - name: Publish download page (GitHub Release "latest")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest HolidayAlarm.apk \
+            --title "Holiday Alarm (latest build)" \
+            --notes "Open this page on your Android phone and tap HolidayAlarm.apk to download and install."
