@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alarm clock in the style of the ⏰ emoji. Drawn inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- legs -->
+    <path android:pathData="M42,76 L36,85" android:strokeColor="#B71C1C" android:strokeWidth="4.5" android:strokeLineCap="round"/>
+    <path android:pathData="M66,76 L72,85" android:strokeColor="#B71C1C" android:strokeWidth="4.5" android:strokeLineCap="round"/>
+    <!-- bells -->
+    <group android:translateX="37" android:translateY="35" android:rotation="-38">
+        <path android:pathData="M-10,2 A10,10 0 0,1 10,2 Z" android:fillColor="#FFC107"/>
+    </group>
+    <group android:translateX="71" android:translateY="35" android:rotation="38">
+        <path android:pathData="M-10,2 A10,10 0 0,1 10,2 Z" android:fillColor="#FFC107"/>
+    </group>
+    <!-- hammer -->
+    <path android:pathData="M51,27 h6 v6 h-6 Z" android:fillColor="#FFA000"/>
+    <!-- body -->
+    <path android:pathData="M29,57 a25,25 0 1,0 50,0 a25,25 0 1,0 -50,0" android:fillColor="#E53935"/>
+    <!-- face -->
+    <path android:pathData="M34,57 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" android:fillColor="#FFFFFF"/>
+    <!-- hour marks -->
+    <path android:pathData="M54,40 v3 M54,71 v3 M37,57 h3 M68,57 h3" android:strokeColor="#90A4AE" android:strokeWidth="2" android:strokeLineCap="round"/>
+    <!-- hands at 5 o'clock-ish: hour hand + minute hand -->
+    <path android:pathData="M54,57 L54,44" android:strokeColor="#263238" android:strokeWidth="3.2" android:strokeLineCap="round"/>
+    <path android:pathData="M54,57 L62,64" android:strokeColor="#263238" android:strokeWidth="3.2" android:strokeLineCap="round"/>
+    <path android:pathData="M51.5,57 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" android:fillColor="#263238"/>
+</vector>

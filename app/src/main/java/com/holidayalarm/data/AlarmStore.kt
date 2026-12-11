@@ -86,6 +86,9 @@ object AlarmStore {
         put("holidayMode", a.holidayMode.name)
         put("vibrate", a.vibrate)
         put("snooze", a.snoozeMinutes)
+        put("ringtoneUri", a.ringtoneUri ?: "")
+        put("ringtoneName", a.ringtoneName)
+        put("gradual", a.gradualVolume)
     }
 
     private fun fromJson(o: JSONObject) = Alarm(
@@ -99,5 +102,8 @@ object AlarmStore {
         holidayMode = runCatching { HolidayMode.valueOf(o.optString("holidayMode")) }.getOrDefault(HolidayMode.ASK),
         vibrate = o.optBoolean("vibrate", true),
         snoozeMinutes = o.optInt("snooze", 10),
+        ringtoneUri = o.optString("ringtoneUri", "").takeIf { it.isNotBlank() },
+        ringtoneName = o.optString("ringtoneName", "Default alarm sound"),
+        gradualVolume = o.optBoolean("gradual", false),
     )
 }

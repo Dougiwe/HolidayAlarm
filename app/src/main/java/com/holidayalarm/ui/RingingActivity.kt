@@ -57,6 +57,7 @@ class RingingActivity : ComponentActivity() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
+                        Text("⏰", fontSize = 72.sp)
                         Text(alarm?.timeText ?: "", fontSize = 88.sp)
                         Text(alarm?.label?.ifBlank { "Time to wake up" } ?: "", style = MaterialTheme.typography.headlineSmall)
                         Spacer(Modifier.height(64.dp))

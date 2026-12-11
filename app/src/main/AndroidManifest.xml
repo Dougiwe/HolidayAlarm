@@ -19,7 +19,8 @@
     <application
         android:name=".HolidayAlarmApp"
         android:allowBackup="true"
-        android:icon="@android:drawable/ic_lock_idle_alarm"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="Holiday Alarm"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">

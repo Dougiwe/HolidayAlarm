@@ -48,7 +48,7 @@ object Notifications {
             if (alarm.isRepeating) " It will carry on as normal on your usual days." else ""
 
         val n = NotificationCompat.Builder(context, CHANNEL_HOLIDAY)
-            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Hey, tomorrow is a public holiday 🎉")
             .setContentText("Alarm at ${alarm.timeText} — cancel it for ${holiday.name}?")
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -64,7 +64,7 @@ object Notifications {
 
     fun showAutoSkipped(context: Context, alarm: Alarm, holiday: Holiday, date: LocalDate) {
         val n = NotificationCompat.Builder(context, CHANNEL_HOLIDAY)
-            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Tomorrow is ${holiday.name} — enjoy the lie-in 😴")
             .setContentText("Your ${alarm.timeText} alarm won't ring on ${date.format(DAY_FMT)}.")
             .setContentIntent(openAppIntent(context))

@@ -23,6 +23,11 @@ data class Alarm(
     val holidayMode: HolidayMode = HolidayMode.ASK,
     val vibrate: Boolean = true,
     val snoozeMinutes: Int = 10,
+    /** Sound to play: a content:// URI (system tone or a file the user picked). Null = phone's default alarm. */
+    val ringtoneUri: String? = null,
+    val ringtoneName: String = "Default alarm sound",
+    /** Start quietly and get louder over about 40 seconds. */
+    val gradualVolume: Boolean = false,
 ) {
     val isRepeating: Boolean get() = days.isNotEmpty()
     val timeText: String get() = "%02d:%02d".format(hour, minute)
